@@ -1,0 +1,13 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and temporary files
+*.swp
+*.swo
+~$*
+
+# Local planning artifacts
+/superpowers/
+/.superpowers/
