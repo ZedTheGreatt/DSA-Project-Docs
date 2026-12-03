@@ -2,6 +2,8 @@
 
 Synthesis of the five STARK specialist reviews (3 Dec 2026). This file records findings, not new commitments.
 
+**Current status:** The findings below are historical. See [decision log §2](09-decisions-log.md#2-phase-0-decisions-and-blockers) and [§4](09-decisions-log.md#4-spec-inconsistencies-found-during-review) for the current B1, B2, B3 and B6 decisions and remaining blockers; [§3](09-decisions-log.md#3-decide-before-the-relevant-phase) retains open repository scope and other choices. No decision date or owner is inferred from this review.
+
 ---
 
 ## 1. VISION — architecture review
@@ -47,7 +49,7 @@ Synthesis of the five STARK specialist reviews (3 Dec 2026). This file records f
 - 14-file documentation set proposal (this set is a consolidated version of it).
 - Phase 0–7 checklist with owners (D1 backend/DSA/API/tests; D2 UI/fixtures/integration/browser tests) — adopted in `08-build-plan.md`.
 - Issue/branch/PR conventions, QA template, handoff template, decision-log format — adopted.
-- **Blocking list:** B1 solution shape, B2 map mode, B3 deadline/rubric/demo format; phase-blocking: B4–B12 (captured in `09-decisions-log.md`).
+- **Historical blocking list:** B1 solution shape, B2 map mode, B3 deadline/rubric/demo format; phase-blocking: B4–B12. This historical numbering differs from the current decision log: current B3 is Array order completion, and B7 is deadline/rubric/demo format.
 
 ---
 

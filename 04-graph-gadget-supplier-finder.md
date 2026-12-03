@@ -13,7 +13,7 @@ Buyers search for gadgets and see matching suppliers on a map. Suppliers list th
 
 **In scope:** buyer search, supplier registration with location pin, graph-based ranking, route display, match summary, admin data management.
 **Proposed interpretation:** locations + connections are a weighted graph; weight is distance in one unit per search.
-**Map:** live map as base layer is the chosen design, but provider is open; a static coordinate view can support development/offline demos. Live road directions + geocoding are out of the graph calculation.
+**Map:** use a static SVG based on stored coordinates; no map provider or key is needed. Live road directions + geocoding are out of the graph calculation.
 **Demo label:** results must clearly say "graph-based demo distance"; never claim live routing.
 
 ## 2. Roles and workflow
@@ -92,7 +92,9 @@ Dijkstra(graph, origin):
     all distances ∞; distance[origin] = 0
     while unsettled vertex with finite distance:
         u = min-distance unsettled; settle u
-        for each (u,v,weight): if relajar → update distance[v], previous[v]
+        for each (u,v,weight):
+            if distance[u] + weight < distance[v]:
+                relax: distance[v] = distance[u] + weight; previous[v] = u
     return distance, previous
 ```
 
@@ -112,10 +114,10 @@ Dijkstra(graph, origin):
 1. Seed locations/edges/offerings.
 2. Implement adjacency lists + Dijkstra; verify costs and unreachable cases.
 3. Buyer search, supplier registration, admin data management.
-4. Map/static coordinate diagram with demo-distance labelling.
+4. Static SVG based on stored coordinates with "graph-based demo distance" labelling.
 
 ## 9. Open decisions
 
-Map provider + demo area/edge-weight sources (spec's "Team decision" column says **Live map** but purpose says static diagram possible — resolve explicitly).
+Demo area and edge-weight sources remain open.
 Supplier verification and consent to share contact details.
 Duplicate-edge policy, direction convention, edge unit consistency.
