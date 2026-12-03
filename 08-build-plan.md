@@ -114,7 +114,7 @@ Checklist:
 - [ ] xUnit: 5 km example, same origin, unreachable, negative weight (D1)
 - [ ] Seed 8 locations/edges; supplier-search endpoint (D1)
 - [ ] Buyer search + ranked results, unreachable labelled (D2)
-- [ ] Map or static SVG from coordinates, "demo distance" label (D2)
+- [ ] Static SVG from coordinates, "graph-based demo distance" label (D2)
 - [ ] Supplier registration + admin location/edge editor (D2)
 
 ### Phase 4 — Stack

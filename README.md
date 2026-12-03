@@ -9,7 +9,7 @@
 
 ## What this folder is
 
-The single authoritative plan set for six C#/.NET web apps, each built around one custom data structure. Every system doc covers: scope, roles, data-structure invariants, SQLite model, API, rules, pseudocode, acceptance tests, and build steps.
+The single authoritative plan set for six C#/.NET web apps, each built around one custom data structure. System docs cover scope, roles, data-structure invariants, SQLite model, API, pseudocode, acceptance tests, and build steps; rules appear in their applicable sections.
 
 ## Reading order
 
@@ -40,17 +40,15 @@ The single authoritative plan set for six C#/.NET web apps, each built around on
 
 **Machines:** both people complete the checklist in `13-tools-setup.md` §12.
 
-**Git/GitHub:** initialize the repo, invite your pair, and protect `main` — follow `12-git-workflow.md` §1.
+**Git/GitHub:** the documentation repository already exists. Decide the application repository scope before setting it up; then follow `12-git-workflow.md` §1 for the applicable setup.
 
 **Blocking decisions** — resolve the list in `09-decisions-log.md` §2:
 
-1. One solution vs six separate projects
-2. Graph: static SVG vs live map
-3. Array: how orders become COMPLETED
-4. Medical content reviewer
-5. Queue business-day cutoff
-6. Saved-summary ownership
-7. Deadline/rubric/demo format
+1. Medical content reviewer
+2. Queue business-day cutoff and timezone
+3. Deadline, rubric, and demo format
+
+See the decision log for other open choices, including repository scope. Phase 0 remains open until its blockers and setup prerequisites are resolved.
 
 ## Folder contents
 

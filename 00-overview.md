@@ -8,7 +8,7 @@
 
 ## 1. What this project is
 
-Six standalone C#/.NET web applications, each built around one custom data structure. Every system demonstrates its assigned structure in a real user-facing feature — not as a toy console exercise.
+Six standalone, independently runnable C#/.NET web applications, each built around one custom data structure. They are separate projects in one solution; that solution structure does not decide whether their code belongs in one repository or elsewhere. Every system demonstrates its assigned structure in a real user-facing feature — not as a toy console exercise.
 
 | # | System | Structure | Core feature it powers | Key operations (time) |
 |---|--------|-----------|------------------------|-----------------------|
@@ -38,9 +38,11 @@ Six standalone C#/.NET web applications, each built around one custom data struc
 | API docs | OpenAPI |
 | Testing | xUnit + browser manual tests |
 | Deployment | Local PC, bound to localhost |
-| Repo shape | One solution, six app projects + six test projects, separate SQLite DB + port per app |
+| Solution structure | One solution, six app projects + six test projects, separate SQLite DB + port per app |
 
-## 4. Repository layout
+## 4. Proposed project layout
+
+This layout is a proposal, not a repository decision. The current Git repository contains this documentation; whether future application code belongs in it or elsewhere remains undecided.
 
 ```
 DSA 6 Data Structures System Project/

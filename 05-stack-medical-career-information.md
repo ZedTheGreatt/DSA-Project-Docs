@@ -42,11 +42,13 @@ Space O(K). Never overwrite earlier entries at capacity.
 
 ## 4. Session model
 
-- One stack **per session**, never a shared global stack. Session ID in a protected cookie.
+- One stack **per session**, never a shared global stack. Use a server-issued session ID in a protected cookie with a name unique to this app.
 - Single-user local prototype may hold stacks in memory; they vanish on restart unless saved.
 - Guard each session's mutations against overlapping requests (rapid repeated OK clicks).
 - Save copies `selected[0..top]` under the session lock; writes snapshot + confirmation order in one transaction.
 - A saved stack is rebuilt by pushing items in ascending `confirmed_order`. Later content edits never change a saved snapshot.
+- Derive saved-summary ownership only from the validated server-issued ID in that cookie, never from a client-supplied owner. Constrain both list and load by that ID, including when a summary ID is known.
+- Preserve the protection keys across server restarts so an otherwise valid cookie remains readable. A persistent browser cookie is not required for a server-only restart; browser-close/restart persistence and cookie lifetime remain open.
 
 ## 5. Data model (SQLite)
 
@@ -55,8 +57,10 @@ Space O(K). Never overwrite earlier entries at capacity.
 | careers | id, title, category, active |
 | information_items | id, career_id, title, body, source_title, source_url, last_reviewed, display_order, active |
 | item_links | from_item_id, to_item_id, display_order |
-| saved_summaries | id, label, created_at |
+| saved_summaries | id, session_key, label, created_at |
 | summary_items | summary_id, item_id, confirmed_order, title_snapshot, body_snapshot |
+
+Index `saved_summaries.session_key` for ownership lookup.
 
 ## 6. API and screens
 
@@ -68,6 +72,7 @@ Space O(K). Never overwrite earlier entries at capacity.
 | `DELETE /api/session/summary/last` | Undo |
 | `DELETE /api/session/summary` | Clear |
 | `POST /api/session/summary/save` | Save snapshot |
+| `GET /api/session/summaries`, `GET /api/session/summaries/{id}` | List / load only summaries owned by the current session |
 | CRUD `/api/admin/careers`, `/api/admin/items` | Admin (authorized) |
 
 Return clear errors for full stack, empty stack, missing item.
@@ -90,8 +95,11 @@ Next(currentItem):
 
 Undo(): lock; if top < 0 → EMPTY; pop and return removed item
 Clear(): lock; clear selected[0..top]; top = -1
-SaveSummary(): copy under lock; save ordered snapshot in one transaction
+SaveSummary(): derive session key from protected cookie; copy under lock
+    save owner and ordered snapshot in one transaction
     (failure → rollback SAVE_ERROR)
+ListSummaries(): return summaries WHERE session_key = current session key
+LoadSummary(id): return summary WHERE id = id AND session_key = current session key
 ```
 
 ## 8. Acceptance tests
@@ -103,7 +111,9 @@ SaveSummary(): copy under lock; save ordered snapshot in one transaction
 | Bounds | Undo when empty; OK when full | Explicit errors |
 | Duplicates | Repeated OK clicks on one item | Handled per duplicate rule |
 | Isolation | Two browser sessions | Separate stacks |
-| Persistence | Save, restart, load | Order + snapshots preserved; failed save rolls back |
+| Persistence | Save, restart server, reuse same valid cookie and load | Ordered snapshots preserved; protection keys remain available |
+| Isolation | Another session lists summaries or requests a known summary ID | Neither list nor load exposes the first session's saved summary |
+| Persistence | Force a failure during save | Transaction rolls back; no partial summary or items remain |
 | Accessibility | Modal keyboard navigation | Works without a mouse |
 | Content | Every career claim | Verified against cited source before release |
 
@@ -116,5 +126,5 @@ SaveSummary(): copy under lock; save ordered snapshot in one transaction
 
 ## 10. Open decisions
 
-How the information window closes; saved-summary label format; who reviews source citations/dates.
+How the information window closes; saved-summary label format; who reviews source citations/dates; browser-close/restart persistence and cookie lifetime.
 Confirmed in docx: 20 items; duplicate OK rejected; Next never pushes; summaries per browser session (no accounts).
